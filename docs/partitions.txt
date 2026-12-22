@@ -1,0 +1,28 @@
+1 worker
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+nord-workers    telemetry       3          32              36              4               rdkafka-e9e8e679-3aee-4f5d-9112-430e94a1a5e0 /172.18.0.5     rdkafka
+nord-workers    telemetry       4          48              54              6               rdkafka-e9e8e679-3aee-4f5d-9112-430e94a1a5e0 /172.18.0.5     rdkafka
+nord-workers    telemetry       5          32              36              4               rdkafka-e9e8e679-3aee-4f5d-9112-430e94a1a5e0 /172.18.0.5     rdkafka
+nord-workers    telemetry       0          32              36              4               rdkafka-e9e8e679-3aee-4f5d-9112-430e94a1a5e0 /172.18.0.5     rdkafka
+nord-workers    telemetry       1          16              18              2               rdkafka-e9e8e679-3aee-4f5d-9112-430e94a1a5e0 /172.18.0.5     rdkafka
+nord-workers    telemetry       2          32              36              4               rdkafka-e9e8e679-3aee-4f5d-9112-430e94a1a5e0 /172.18.0.5     rdkafka devices | events_10s | workers 
+---------+------------+---------
+      12 |        132 |       1
+(1 row)
+
+3 workers
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+nord-workers    telemetry       0          86              88              2               rdkafka-472b7147-83b2-41cd-9901-a58f7091aabc /172.18.0.8     rdkafka
+nord-workers    telemetry       1          42              44              2               rdkafka-472b7147-83b2-41cd-9901-a58f7091aabc /172.18.0.8     rdkafka
+nord-workers    telemetry       4          132             132             0               rdkafka-e9e8e679-3aee-4f5d-9112-430e94a1a5e0 /172.18.0.5     rdkafka
+nord-workers    telemetry       5          88              88              0               rdkafka-e9e8e679-3aee-4f5d-9112-430e94a1a5e0 /172.18.0.5     rdkafka
+nord-workers    telemetry       3          86              88              2               rdkafka-9811a392-d507-4da0-a13f-97fdfc67d9f8 /172.18.0.7     rdkafka
+nord-workers    telemetry       2          87              88              1               rdkafka-9811a392-d507-4da0-a13f-97fdfc67d9f8 /172.18.0.7     rdkafka    worker    | events_10s 
+--------------+------------
+ 21a5decd1b3e |         40
+ 7437bf3b3c0f |         30
+ 93efc09fef10 |         50
+(3 rows)
+

@@ -1,0 +1,27 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NordPulse · Результаты запуска</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f7;color:#142f40;font:16px/1.55 system-ui,sans-serif;margin:auto;max-width:1080px;padding:4%}header{color:#006c61;font-weight:bold;letter-spacing:2px;font-size:14px}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1px;line-height:1.15}h2{margin-top:34px}article{background:white;padding:5%;border-radius:16px}img{width:100%;border:1px solid #dde8ed;border-radius:12px}a{color:#006c61}nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}button{border:none;padding:10px 16px;border-radius:9px;background:#deebe9;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#006c61;color:white}table{width:100%;text-align:left;border-collapse:collapse}td,th{padding:9px 4px;border-bottom:1px solid #dde8ed}aside{color:#526879;font-size:14px}footer{margin:25px 0;color:#526879}
+</style><article><header>NORDPULSE　/　ЦУЙ ЖУЙФАНЬ</header>
+<h1>Как система обнаруживает перегрев</h1>
+<p>Двенадцать виртуальных датчиков передают показания через Kafka. Обработчики Quix Streams проверяют каждое событие и записывают результат в PostgreSQL. Страница Streamlit обновляется каждые две секунды.</p>
+<aside>Снимки работающего приложения. Выберите этап наблюдения или нажмите на снимок, чтобы открыть его в полном размере.</aside>
+<nav><button aria-pressed="true">1. Норма</button><button>2. Перегрев</button><button>3. Восстановление</button></nav>
+<p id="note">Все 12 датчиков в сети. За последнее десятисекундное окно записано 120 событий.</p>
+<a id="zoom" href="normal.png"><img id="shot" src="normal.png" alt="Панель NordPulse"></a>
+<h2>Распределение нагрузки</h2>
+<p>Топик telemetry содержит шесть разделов. При изменении числа обработчиков Kafka перераспределила их между участниками группы nord-workers.</p>
+<table><tr><th>Обработчики</th><th>Разделы по участникам</th></tr>
+<tr><td>1</td><td>0–5</td></tr><tr><td>3</td><td>0–1　/　2–3　/　4–5</td></tr><tr><td>2</td><td>0–2　/　3–5</td></tr></table>
+<p><a href="partitions.txt">Вывод Kafka для 1 и 3 обработчиков</a> · <a href="partitions_2.txt">Для 2 обработчиков</a></p>
+<h2>Сколько событий поступило в базу</h2>
+<p>При 12 Гц на датчик целевая частота равна 144 событиям в секунду. В двух окнах по 30 секунд подсчитаны записи по времени поступления в PostgreSQL.</p>
+<table><tr><th>Условия</th><th>Записей</th><th>Событий/с</th></tr>
+<tr><td><a href="measurements.txt">Смена частоты, 3 обработчика</a></td><td>3 898</td><td>129,9</td></tr>
+<tr><td><a href="measurements_2.txt">Повышенная частота, 2 обработчика</a></td><td>4 404</td><td>146,8</td></tr></table>
+<p>На коротких интервалах запись может идти быстрее генерации за счёт обработки накопленных событий. Условия замеров различаются, поэтому по ним нельзя сравнивать производительность двух и трёх обработчиков. Масштабирование подтверждается распределением разделов.</p>
+<aside>Проверено в Linux x86-64, Docker Engine 27.5.1, Compose 2.33.1. Один брокер, одна БД. <a href="environment.txt">Версии библиотек</a> · <a href="../README.md">Инструкция</a></aside></article>
+<footer>Потоковая обработка данных · 2026</footer>
+<script>
+const buttons=[...document.querySelectorAll('button')],files=['normal','alert','recovery'],notes=[document.querySelector('#note').textContent,'На NP-01 температура превысила порог 30 °C. На снимке зафиксировано 36,7 °C, сработало предупреждение.','Через 20 секунд температура вернулась в норму. В журнале сохранился пик 37,1 °C.'];
+buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector('#note').textContent=notes[i];document.querySelector('#zoom').href=document.querySelector('#shot').src=files[i]+'.png'});
+</script></html>

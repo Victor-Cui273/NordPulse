@@ -1,0 +1,8 @@
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+nord-workers    telemetry       3          832             876             44              rdkafka-e9e8e679-3aee-4f5d-9112-430e94a1a5e0 /172.18.0.5     rdkafka
+nord-workers    telemetry       4          1246            1314            68              rdkafka-e9e8e679-3aee-4f5d-9112-430e94a1a5e0 /172.18.0.5     rdkafka
+nord-workers    telemetry       5          830             876             46              rdkafka-e9e8e679-3aee-4f5d-9112-430e94a1a5e0 /172.18.0.5     rdkafka
+nord-workers    telemetry       0          856             876             20              rdkafka-9811a392-d507-4da0-a13f-97fdfc67d9f8 /172.18.0.7     rdkafka
+nord-workers    telemetry       1          428             438             10              rdkafka-9811a392-d507-4da0-a13f-97fdfc67d9f8 /172.18.0.7     rdkafka
+nord-workers    telemetry       2          855             876             21              rdkafka-9811a392-d507-4da0-a13f-97fdfc67d9f8 /172.18.0.7     rdkafka
